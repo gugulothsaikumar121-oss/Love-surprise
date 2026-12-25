@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Are Special ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff;overflow-x:hidden;
+    background:radial-gradient(circle at top,#7b1e4b 0,#35102e 48%,#160d25 100%);
+    display:grid;place-items:center;padding:24px}
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .heart{position:absolute;bottom:-40px;color:#ff8db8;opacity:.65;animation:float 10s linear infinite}
+  @keyframes float{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+  .card{position:relative;width:min(100%,560px);padding:42px 28px;text-align:center;
+    border:1px solid #ffffff35;border-radius:28px;background:#ffffff12;
+    backdrop-filter:blur(12px);box-shadow:0 22px 70px #0006}
+  .eyebrow{font:600 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffb4cf}
+  h1{font-size:clamp(38px,8vw,58px);line-height:1.05;margin:16px 0;color:#fff0f5}
+  .sub{font:16px/1.7 Arial,sans-serif;color:#f8dce8;max-width:390px;margin:0 auto 26px}
+  .bigheart{font-size:58px;display:inline-block;animation:pulse 1.5s infinite}
+  @keyframes pulse{50%{transform:scale(1.16)}}
+  button{border:0;border-radius:999px;padding:15px 24px;background:#ff6f9f;color:#35102e;
+    font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 8px 24px #ff6f9f55}
+  button:hover{transform:translateY(-2px)}
+  #message{display:none;margin:28px auto 0;padding:22px;border-radius:18px;
+    background:#ffffff14;border:1px solid #ffffff30;font:16px/1.8 Arial,sans-serif;color:#fff}
+  .small{font:12px Arial,sans-serif;color:#e9b9cc;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main class="card">
+  <div class="eyebrow">A little surprise for you</div>
+  <div class="bigheart">❤️</div>
+  <h1>You Are<br>Special</h1>
+  <p class="sub">Konni feelings words lo cheppadam kastam… but ee chinna surprise nee kosam. 💗</p>
+  <button onclick="reveal()">Tap for a surprise 💌</button>
+  <div id="message">
+    Nuvvu naaku chaala special. ❤️<br>
+    Nee smile naa day ni beautiful ga chestundi.<br>
+    Nuvvu eppudu happy ga undali — that's my little wish. 🥰
+  </div>
+  <div class="small">Made with ❤️ just for you</div>
+</main>
+<script>
+function reveal(){
+  const m=document.getElementById('message');
+  m.style.display='block';
+  document.querySelector('button').textContent='A little love, just for you ❤️';
+}
+const area=document.getElementById('hearts');
+for(let i=0;i<22;i++){
+  const h=document.createElement('span');h.className='heart';h.textContent='♥';
+  h.style.left=Math.random()*100+'%';
+  h.style.fontSize=(12+Math.random()*22)+'px';
+  h.style.animationDuration=(7+Math.random()*9)+'s';
+  h.style.animationDelay=(-Math.random()*12)+'s';
+  area.appendChild(h);
+}
+</script>
+</body>
+</html>
